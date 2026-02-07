@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme - deep charcoal base */
+    --background: 220 20% 6%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 190 95% 55%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 270 80% 65%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 18%;
+    --ring: 190 95% 55%;
+
+    --radius: 0.75rem;
+
+    /* Node port colors by data type */
+    --port-number: 190 95% 55%;
+    --port-text: 145 70% 50%;
+    --port-html: 25 95% 55%;
+    --port-image: 280 75% 60%;
+    --port-video: 330 80% 60%;
+    --port-audio: 45 95% 55%;
+    --port-json: 200 80% 60%;
+    --port-signal: 160 70% 50%;
+    --port-vec2: 300 70% 55%;
+    --port-vec3: 270 70% 55%;
+    --port-vec4: 260 65% 55%;
+    --port-any: 220 15% 60%;
+
+    /* Node styling */
+    --node-bg: 220 18% 12%;
+    --node-header: 220 18% 16%;
+    --node-border: 220 15% 25%;
+    --node-shadow: 220 50% 5%;
+    --node-glow: 190 95% 55%;
+
+    /* Canvas */
+    --canvas-bg: 220 20% 6%;
+    --canvas-grid: 220 15% 12%;
+    --canvas-grid-major: 220 15% 15%;
+
+    /* Connection gradients */
+    --connection-glow: 0 0 8px;
+
+    /* Sidebar */
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 190 95% 55%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 190 95% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  /* Node card styling */
+  .node-card {
+    @apply rounded-lg border backdrop-blur-sm;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--node-bg)) 0%,
+      hsl(var(--node-bg) / 0.95) 100%
+    );
+    border-color: hsl(var(--node-border));
+    box-shadow: 
+      0 4px 20px hsl(var(--node-shadow) / 0.5),
+      0 0 0 1px hsl(var(--node-border) / 0.5);
+  }
+
+  .node-card.selected {
+    border-color: hsl(var(--primary));
+    box-shadow: 
+      0 4px 20px hsl(var(--node-shadow) / 0.5),
+      0 0 20px hsl(var(--node-glow) / 0.3),
+      0 0 0 2px hsl(var(--primary) / 0.5);
+  }
+
+  .node-header {
+    @apply px-3 py-2 rounded-t-lg font-medium text-sm;
+    background: hsl(var(--node-header));
+  }
+
+  /* Port styling */
+  .port {
+    @apply w-3 h-3 rounded-full border-2 transition-all duration-150;
+    border-color: currentColor;
+    background: hsl(var(--node-bg));
+  }
+
+  .port:hover {
+    @apply scale-125;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  .port.connected {
+    background: currentColor;
+  }
+
+  .port-number { color: hsl(var(--port-number)); }
+  .port-text { color: hsl(var(--port-text)); }
+  .port-html { color: hsl(var(--port-html)); }
+  .port-image { color: hsl(var(--port-image)); }
+  .port-video { color: hsl(var(--port-video)); }
+  .port-audio { color: hsl(var(--port-audio)); }
+  .port-json { color: hsl(var(--port-json)); }
+  .port-signal { color: hsl(var(--port-signal)); }
+  .port-vec2 { color: hsl(var(--port-vec2)); }
+  .port-vec3 { color: hsl(var(--port-vec3)); }
+  .port-vec4 { color: hsl(var(--port-vec4)); }
+  .port-any { color: hsl(var(--port-any)); }
+
+  /* Canvas grid pattern */
+  .canvas-grid {
+    background-image: 
+      linear-gradient(hsl(var(--canvas-grid)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--canvas-grid)) 1px, transparent 1px),
+      linear-gradient(hsl(var(--canvas-grid-major)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--canvas-grid-major)) 1px, transparent 1px);
+    background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  }
+
+  /* Palette category styling */
+  .palette-category {
+    @apply mb-2;
+  }
+
+  .palette-item {
+    @apply flex items-center gap-2 px-3 py-2 rounded-md text-sm cursor-grab transition-colors;
+    @apply hover:bg-secondary active:cursor-grabbing;
+  }
+
+  /* Viewer preview */
+  .viewer-preview {
+    @apply rounded-md overflow-hidden;
+    background: hsl(var(--muted));
+  }
+
+  /* Connection line */
+  .connection-line {
+    stroke-width: 2;
+    fill: none;
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+
+  /* React Flow Controls (zoom in/out, fit view, lock) – match dark theme */
+  .react-flow {
+    --xy-controls-button-background-color: hsl(var(--card));
+    --xy-controls-button-background-color-hover: hsl(var(--secondary));
+    --xy-controls-button-color: hsl(var(--foreground));
+    --xy-controls-button-color-hover: hsl(var(--foreground));
+    --xy-controls-button-border-color: hsl(var(--border));
+    --xy-controls-box-shadow: 0 0 0 1px hsl(var(--border) / 0.5), 0 4px 12px hsl(0 0% 0% / 0.3);
+  }
+  .react-flow .react-flow__controls-button {
+    background-color: var(--xy-controls-button-background-color) !important;
+    color: var(--xy-controls-button-color) !important;
+    border-color: var(--xy-controls-button-border-color) !important;
+  }
+  .react-flow .react-flow__controls-button:hover {
+    background-color: var(--xy-controls-button-background-color-hover) !important;
+    color: var(--xy-controls-button-color-hover) !important;
+  }
+  .react-flow .react-flow__controls-button svg {
+    fill: currentColor;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+}
